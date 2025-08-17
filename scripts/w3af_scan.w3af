@@ -1,0 +1,13 @@
+plugins
+output console
+output html_file
+output config html_file
+set output_file w3af_report.html
+back
+
+target
+set target https://example.com
+back
+
+start
+exit

@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Scan Report - <%= url %></title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; color: #111; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; margin-top: 16px; }
+    table { width:100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f3f3f3; }
+    .small { font-size: 12px; color: #555; }
+    pre { white-space: pre-wrap; word-wrap: break-word; background: #fafafa; padding: 10px; border: 1px solid #eee; font-size: 12px; }
+    .muted { color: #777; }
+  </style>
+</head>
+<body>
+  <h1>Security Scan Report</h1>
+  <div class="small">Target: <%= url %> • Generated: <%= timestamp %></div>
+
+  <% 
+    let totalIssues = 0; 
+    Object.values(scans || {}).forEach((r) => { if (r && Array.isArray(r.issues)) totalIssues += r.issues.length; });
+  %>
+  <div class="small"><strong>Total Issues:</strong> <%= totalIssues %></div>
+
+  <% for (let tool of Object.keys(scans)) { %>
+    <h2><%= tool %></h2>
+    <% const results = scans[tool]; %>
+    <% if (!results || !results.issues?.length) { %>
+      <div class="small">No issues found.</div>
+    <% } else { %>
+      <table>
+        <thead><tr><th>Issue</th><th>Detail</th></tr></thead>
+        <tbody>
+          <% results.issues.forEach(i => { %>
+            <tr><td><%= i.title %></td><td><%= i.detail %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+    <% if (results && results.raw !== undefined && results.raw !== null) { %>
+      <div class="small muted" style="margin-top:8px;">Raw output</div>
+      <pre>
+<% if (typeof results.raw === 'object') { %>
+<%= JSON.stringify(results.raw, null, 2) %>
+<% } else { %>
+<%= results.raw %>
+<% } %>
+      </pre>
+    <% } %>
+    <% if (tool === 'Nikto') { %>
+      <div class="small muted">If available, see nikto.json alongside this report.</div>
+    <% } %>
+    <% if (tool === 'Nmap') { %>
+      <div class="small muted">If available, see nmap.xml alongside this report.</div>
+    <% } %>
+  <% } %>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "security_audit",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "postbuild": "copyfiles -u 1 src/templates/** build/templates && copyfiles -u 1 src/scripts/** build/scripts",
+    "start": "node build/server.js",
+    "dev:server": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev:cli": "ts-node src/cli.ts",
+    "scan:dev": "ts-node src/cli.ts",
+    "scan": "npm run build && node build/cli.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "commander": "^14.0.0",
+    "ejs": "^3.1.10",
+    "execa": "^9.6.0",
+    "express": "^5.1.0",
+    "fs-extra": "^11.3.1",
+    "puppeteer": "^24.16.1",
+    "which": "^4.0.0",
+    "yargs": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/commander": "^2.12.5",
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.3",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^24.2.1",
+    "@types/yargs": "^17.0.33",
+    "copyfiles": "^2.4.1",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.2"
+  }
+}
